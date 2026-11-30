@@ -1,0 +1,5 @@
+Je suis entrain de créer mon portfolio en laravel et react avec inertia. Dans la section hero, je veux me démarquer un peu en utilisant un avatar à la place de ma photo. Une avatar qui me ressemble. Il fait coucou puis réalise quelques animations en fonction du scroll.
+Est ce possible, cherche des documents qui réponds à ces questions : 
+Est ce que react est capable de faire ce genre d'animation ?
+Quelles sont les outils que react utilise pour intégrer l'avatar ?
+Ou est ce que je peux me procurer mon avatar ?
