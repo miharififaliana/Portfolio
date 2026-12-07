@@ -111,7 +111,7 @@ export default function HeroSection({ user }: HeroSectionProps) {
         <section
             id="hero"
             className={cn(
-                'overflow-hidden text-white',
+                'relative isolate overflow-hidden text-white',
                 // ☀️ Mode clair : Dégradé vif
                 'bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500',
                 // 🌙 Mode sombre : Dégradé profond
@@ -129,10 +129,32 @@ export default function HeroSection({ user }: HeroSectionProps) {
                 )}
             >
                 <div
-                    className="mx-auto mb-5 h-[360px] w-full max-w-[300px] sm:mb-6 sm:h-[400px] sm:max-w-[340px] md:col-span-1 md:mb-0"
+                    className="hero-avatar relative isolate mx-auto mb-5 h-[360px] w-full max-w-[300px] sm:mb-6 sm:h-[400px] sm:max-w-[340px] md:col-span-1 md:mb-0"
                     role="img"
                     aria-label={`Avatar 3D de ${user.name}`}
                 >
+                    {/* Mobile / tablette : plus de cercle, un fond blanc plein
+                        largeur dont le bord inférieur s’aligne sur le bas de
+                        l’avatar et qui remplit tout l’espace au-dessus. */}
+                    <div
+                        aria-hidden
+                        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[100vh] w-[100vw] -translate-x-1/2 bg-white md:hidden"
+                    />
+
+                    {/* Desktop : le fond blanc est ancré sur la colonne de l’avatar
+                        (mêmes repères que lui), donc les deux restent solidaires
+                        à toute taille d’écran. */}
+                    {/* Disque qui englobe l’avatar, centré sur lui. */}
+                    <div
+                        aria-hidden
+                        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 hidden h-[240%] w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white md:block"
+                    />
+                    {/* Prolongement du blanc jusqu’au bord gauche de l’écran. */}
+                    <div
+                        aria-hidden
+                        className="pointer-events-none absolute top-1/2 right-1/2 -z-10 hidden h-[240%] w-[100vw] -translate-y-1/2 bg-white md:block"
+                    />
+
                     <Canvas camera={{ position: [0, 0, 3.8], fov: 32 }}>
                         <ambientLight intensity={1.5} />
                         <directionalLight position={[2, 4, 5]} intensity={2} />

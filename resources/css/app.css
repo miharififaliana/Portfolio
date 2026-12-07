@@ -141,3 +141,10 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* Le canvas R3F naît en 300×150 avant sa première mesure : on le force à
+   remplir son conteneur dès le départ pour éviter tout redimensionnement visible. */
+.hero-avatar canvas {
+    width: 100% !important;
+    height: 100% !important;
+}

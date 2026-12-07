@@ -32,7 +32,7 @@ export default function Home({ portfolio }: PortfolioPageProps) {
                 linkedin={user.linkedin}
                 github={user.github}
             />
-            <div className="pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex justify-center px-4">
+            <div className="pointer-events-none fixed inset-x-0 top-[max(1rem,env(safe-area-inset-top,0px))] z-[200] flex justify-center px-4">
                 <div className="pointer-events-auto flex max-w-full items-center gap-2">
                     <PortfolioDock />
                     <ThemeToggle className="shrink-0" />

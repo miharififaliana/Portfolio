@@ -20,6 +20,8 @@ class Project extends Model
         'status',
         'github_url',
         'live_url',
+        'cover_image',
+        'presentation_video',
         'technologies',
     ];
 

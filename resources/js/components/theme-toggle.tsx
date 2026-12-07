@@ -41,11 +41,13 @@ export default function ThemeToggle({
         <button
             type="button"
             onClick={handleToggle}
-            aria-label={isDark ? 'Activer le mode clair' : 'Activer le mode sombre'}
+            aria-label={
+                isDark ? 'Activer le mode clair' : 'Activer le mode sombre'
+            }
             aria-pressed={isDark}
             className={cn(
                 // Base: circular control with subtle glass effect
-                'inline-flex size-11 items-center justify-center rounded-full relative',
+                'relative inline-flex size-9 items-center justify-center rounded-full',
                 'border border-gray-200/80 bg-white/90 text-gray-700 shadow-sm backdrop-blur-sm',
                 'transition-all duration-200',
                 'hover:bg-white hover:shadow-md active:scale-95',
@@ -56,7 +58,7 @@ export default function ThemeToggle({
                 // Optional fixed placement for public pages (portfolio, landing, etc.)
                 fixed &&
                     cn(
-                        'fixed top-4 end-4 z-50',
+                        'fixed end-4 top-4 z-50',
                         'top-[max(1rem,env(safe-area-inset-top,0px))]',
                         'end-[max(1rem,env(safe-area-inset-right,0px))]',
                     ),
@@ -71,7 +73,7 @@ export default function ThemeToggle({
             <Sun
                 aria-hidden
                 className={cn(
-                    'absolute size-5 transition-all duration-300',
+                    'absolute size-4 transition-all duration-300',
                     isDark
                         ? 'scale-0 rotate-90 opacity-0'
                         : 'scale-100 rotate-0 opacity-100',
@@ -80,7 +82,7 @@ export default function ThemeToggle({
             <Moon
                 aria-hidden
                 className={cn(
-                    'absolute size-5 transition-all duration-300',
+                    'absolute size-4 transition-all duration-300',
                     isDark
                         ? 'scale-100 rotate-0 opacity-100'
                         : 'scale-0 -rotate-90 opacity-0',

@@ -4,7 +4,7 @@ Command: npx gltfjsx@6.5.3 public/models/model.glb
 */
 
 import { useAnimations, useFBX, useGLTF } from '@react-three/drei';
-import { useEffect, useMemo, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { SkeletonUtils } from 'three-stdlib';
 
 export function Model({ animation = 'Salutation', ...props }) {
@@ -25,7 +25,9 @@ export function Model({ animation = 'Salutation', ...props }) {
 
     const { actions } = useAnimations(clips, groupRef);
 
-    useEffect(() => {
+    // useLayoutEffect : applique l’animation avant le premier rendu 3D, sinon
+    // l’avatar apparaît une frame en pose T puis se replace.
+    useLayoutEffect(() => {
         const action = actions[animation];
 
         if (!action) {
@@ -34,7 +36,9 @@ export function Model({ animation = 'Salutation', ...props }) {
             );
         }
 
-        action.reset().fadeIn(0.5).play();
+        // Lecture directe à pleine intensité : un fadeIn ferait démarrer
+        // l’avatar en pose de repos (plus bas) puis le ferait remonter.
+        action.reset().play();
 
         return () => {
             action.fadeOut(0.5);

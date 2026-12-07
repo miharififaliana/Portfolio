@@ -5,7 +5,7 @@ import {
     portfolioSectionTitle,
     portfolioSurface,
 } from './portfolio-layout';
-import SkillProgressBar from './skill-progress-bar';
+import SkillCard from './skill-card';
 import type { PortfolioSkill } from './types';
 
 interface SkillsSectionProps {
@@ -35,18 +35,13 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
                 </h2>
 
                 <ul
-                    className="mx-auto grid w-full max-w-3xl list-none gap-4 sm:gap-5"
+                    className="mx-auto grid w-full list-none grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4"
                     role="list"
                 >
-                    {skills.map((skill, index) => (
-                        <SkillProgressBar
-                            key={skill.id}
-                            name={skill.name}
-                            proficiency={skill.proficiency}
-                            icon={skill.icon}
-                            levelLabel={skill.level_label}
-                            animationDelayMs={index * 80}
-                        />
+                    {skills.map((skill) => (
+                        <li key={skill.id} className="list-none">
+                            <SkillCard name={skill.name} icon={skill.icon} />
+                        </li>
                     ))}
                 </ul>
             </div>

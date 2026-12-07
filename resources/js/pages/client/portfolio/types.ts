@@ -20,6 +20,8 @@ export interface PortfolioProject {
     status: string;
     github_url?: string;
     live_url?: string;
+    cover_image?: string | null;
+    presentation_video?: string | null;
     technologies: string[];
     duration?: string;
 }

@@ -41,8 +41,8 @@ function AppIcon({
 
         return value - (bounds.left + window.scrollX + bounds.width / 2);
     });
-    const baseWidth = compact ? 30 : 40;
-    const maxWidth = compact ? 52 : 80;
+    const baseWidth = compact ? 26 : 34;
+    const maxWidth = compact ? 44 : 64;
     const widthSync = useTransform(
         distance,
         [-200, 0, 200],
@@ -89,7 +89,7 @@ export default function PortfolioDock() {
             aria-label="Navigation du portfolio"
             onMouseMove={(event) => mouseX.set(event.pageX)}
             onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}
-            className="pointer-events-auto flex w-fit items-end gap-1 rounded-2xl border border-white/60 bg-white/70 p-2 shadow-xl backdrop-blur-xl sm:gap-2 sm:p-3 dark:border-slate-700 dark:bg-slate-950/75"
+            className="pointer-events-auto flex w-fit items-end gap-1 rounded-2xl border border-white/60 bg-white/70 p-2 shadow-xl backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/75"
         >
             {dockItems.map((item) => (
                 <AppIcon
