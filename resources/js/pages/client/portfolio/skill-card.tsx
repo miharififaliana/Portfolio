@@ -105,9 +105,12 @@ export default function SkillCard({ name, icon }: SkillCardProps) {
     const SkillIcon = skillIcons[iconKey];
     const accent = skillAccents[iconKey] ?? fallbackAccent;
 
-    /** Mélange l'accent avec du blanc pour un fond doux, jamais saturé. */
+    /**
+     * Mélange l'accent avec la teinte de base (`--skill-base`) pour un fond
+     * doux : blanc en mode clair, blanc grisé en mode sombre.
+     */
     const soften = (weight: number) =>
-        `color-mix(in srgb, ${accent} ${weight}%, white)`;
+        `color-mix(in srgb, ${accent} ${weight}%, var(--skill-base, white))`;
 
     const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
         const card = cardRef.current;
@@ -131,7 +134,7 @@ export default function SkillCard({ name, icon }: SkillCardProps) {
 
     return (
         <div
-            className="aspect-square w-full [perspective:1000px]"
+            className="aspect-square w-full [perspective:1000px] [--skill-base:#ffffff] dark:[--skill-base:#cbd5e1]"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
         >
@@ -152,7 +155,7 @@ export default function SkillCard({ name, icon }: SkillCardProps) {
             >
                 <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_28%_18%,rgba(255,255,255,0.75),transparent_62%)]"
+                    className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_28%_18%,rgba(255,255,255,0.75),transparent_62%)] dark:bg-[radial-gradient(circle_at_28%_18%,rgba(255,255,255,0.3),transparent_62%)]"
                     style={{ transform: 'translateZ(25px)' }}
                 />
 

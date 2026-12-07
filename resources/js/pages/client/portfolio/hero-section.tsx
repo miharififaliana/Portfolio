@@ -138,7 +138,7 @@ export default function HeroSection({ user }: HeroSectionProps) {
                         l’avatar et qui remplit tout l’espace au-dessus. */}
                     <div
                         aria-hidden
-                        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[100vh] w-[100vw] -translate-x-1/2 bg-white md:hidden"
+                        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-[100vh] w-[100vw] -translate-x-1/2 bg-white md:hidden dark:bg-slate-300"
                     />
 
                     {/* Desktop : le fond blanc est ancré sur la colonne de l’avatar
@@ -147,12 +147,12 @@ export default function HeroSection({ user }: HeroSectionProps) {
                     {/* Disque qui englobe l’avatar, centré sur lui. */}
                     <div
                         aria-hidden
-                        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 hidden h-[240%] w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white md:block"
+                        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 hidden h-[240%] w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white md:block dark:bg-slate-300"
                     />
                     {/* Prolongement du blanc jusqu’au bord gauche de l’écran. */}
                     <div
                         aria-hidden
-                        className="pointer-events-none absolute top-1/2 right-1/2 -z-10 hidden h-[240%] w-[100vw] -translate-y-1/2 bg-white md:block"
+                        className="pointer-events-none absolute top-1/2 right-1/2 -z-10 hidden h-[240%] w-[100vw] -translate-y-1/2 bg-white md:block dark:bg-slate-300"
                     />
 
                     <Canvas camera={{ position: [0, 0, 3.8], fov: 32 }}>
